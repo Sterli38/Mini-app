@@ -30,6 +30,9 @@ public class ClientServiceImpl implements ClientService {
         if (name == null || name.isBlank() || email == null || email.isBlank()) {
             throw new IllegalArgumentException("name and email are required");
         }
+        if (clientRepository.existsByEmail(email)) {
+            throw new AlreadyExistsException("Client with email already exists: " + email);
+        }
 
         try {
             Client client = clientRepository.saveAndFlush(new Client(name, email));

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: minibank
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/minibank}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    # Схему создаёт Liquibase (mvn liquibase:update), Hibernate сверяет её с сущностями.
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+
+minibank:
+  large-transfer-threshold: 10000

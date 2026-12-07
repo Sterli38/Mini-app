@@ -49,9 +49,9 @@
                 <version>5.0.4</version>
                 <configuration>
                     <changeLogFile>src/main/resources/db/changelog/db.changelog-master.yaml</changeLogFile>
-                    <url>jdbc:postgresql://localhost:5433/minibank</url>
-                    <username>minibank</username>
-                    <password>minibank</password>
+                    <url>${env.DB_URL}</url>
+                    <username>${env.DB_USERNAME}</username>
+                    <password>${env.DB_PASSWORD}</password>
                 </configuration>
                 <dependencies>
                     <dependency>

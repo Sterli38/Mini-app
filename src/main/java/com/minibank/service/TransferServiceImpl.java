@@ -1,5 +1,6 @@
 package com.minibank.service;
 
+import com.minibank.config.MiniBankProperties;
 import com.minibank.exception.InsufficientFundsException;
 import com.minibank.exception.NotFoundException;
 import com.minibank.model.Account;
@@ -7,6 +8,8 @@ import com.minibank.model.Transaction;
 import com.minibank.repository.AccountRepository;
 import com.minibank.repository.TransactionRepository;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,12 +17,17 @@ import java.math.BigDecimal;
 
 @Service
 public class TransferServiceImpl implements TransferService {
+    private static final Logger log = LoggerFactory.getLogger(TransferServiceImpl.class);
+
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
+    private final MiniBankProperties properties;
 
-    public TransferServiceImpl(AccountRepository accountRepository, TransactionRepository transactionRepository) {
+    public TransferServiceImpl(AccountRepository accountRepository, TransactionRepository transactionRepository,
+                               MiniBankProperties properties) {
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
+        this.properties = properties;
     }
 
     @Override
@@ -46,6 +54,10 @@ public class TransferServiceImpl implements TransferService {
         to.setBalance(to.getBalance().add(amount));
         transactionRepository.save(new Transaction(from, amount.negate(), "TRANSFER_OUT"));
         transactionRepository.save(new Transaction(to, amount, "TRANSFER_IN"));
+
+        if (amount.compareTo(properties.largeTransferThreshold()) >= 0) {
+            log.info("Large transfer detected. Amount={}, threshold={}", amount, properties.largeTransferThreshold());
+        }
     }
 
     private Account findAccount(Long accountId) {
