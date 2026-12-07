@@ -35,6 +35,10 @@ public class AccountServiceImpl implements AccountService {
 
         Client client = clientRepository.findById(clientId)
                 .orElseThrow(() -> new NotFoundException("Client not found: " + clientId));
+        if (accountRepository.existsByAccountNumber(accountNumber)) {
+            throw new AlreadyExistsException("Account number already exists: " + accountNumber);
+        }
+
         try {
             Account account = accountRepository.saveAndFlush(new Account(client, accountNumber));
             return AccountResponse.from(account);
