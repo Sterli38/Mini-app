@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: minibank-db
+    environment:
+      POSTGRES_DB: minibank
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - minibank-data:/var/lib/postgresql/data
+
+volumes:
+  minibank-data:
