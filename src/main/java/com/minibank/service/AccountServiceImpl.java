@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AccountServiceImpl implements AccountService {
     private static final int ACCOUNT_NUMBER_MAX_LENGTH = 34;
+
     private final AccountRepository accountRepository;
     private final ClientRepository clientRepository;
 
@@ -35,6 +36,7 @@ public class AccountServiceImpl implements AccountService {
 
         Client client = clientRepository.findById(clientId)
                 .orElseThrow(() -> new NotFoundException("Client not found: " + clientId));
+
         if (accountRepository.existsByAccountNumber(accountNumber)) {
             throw new AlreadyExistsException("Account number already exists: " + accountNumber);
         }
@@ -42,11 +44,11 @@ public class AccountServiceImpl implements AccountService {
         try {
             Account account = accountRepository.saveAndFlush(new Account(client, accountNumber));
             return AccountResponse.from(account);
-        } catch (DataIntegrityViolationException e) {
-            if (UniqueViolation.isCause(e)) {
+        } catch (DataIntegrityViolationException exception) {
+            if (UniqueViolation.isCause(exception)) {
                 throw new AlreadyExistsException("Account number already exists: " + accountNumber);
             }
-            throw e;
+            throw exception;
         }
     }
 
