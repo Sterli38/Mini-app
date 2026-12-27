@@ -55,7 +55,7 @@ class TransferServiceTest {
         transferService = new TransferServiceImpl(
                 accountRepository,
                 transactionRepository,
-                properties
+                properties, mock(org.springframework.context.ApplicationEventPublisher.class)
         );
 
         Client client = new Client("Jon", "jon@mail.ru");

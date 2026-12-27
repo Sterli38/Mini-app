@@ -1,6 +1,8 @@
 package com.minibank.service;
 
 import com.minibank.config.MiniBankProperties;
+import com.minibank.kafka.TransactionEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import com.minibank.exception.InsufficientFundsException;
 import com.minibank.exception.NotFoundException;
 import com.minibank.model.Account;
@@ -22,12 +24,14 @@ public class TransferServiceImpl implements TransferService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     private final MiniBankProperties properties;
+    private final ApplicationEventPublisher events;
 
     public TransferServiceImpl(AccountRepository accountRepository, TransactionRepository transactionRepository,
-                               MiniBankProperties properties) {
+                               MiniBankProperties properties, ApplicationEventPublisher events) {
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
         this.properties = properties;
+        this.events = events;
     }
 
     @Override
@@ -54,6 +58,7 @@ public class TransferServiceImpl implements TransferService {
         to.setBalance(to.getBalance().add(amount));
         transactionRepository.save(new Transaction(from, amount.negate(), "TRANSFER_OUT"));
         transactionRepository.save(new Transaction(to, amount, "TRANSFER_IN"));
+        events.publishEvent(TransactionEvent.create(fromAccountId, toAccountId, amount));
 
         if (amount.compareTo(properties.largeTransferThreshold()) >= 0) {
             log.info("Large transfer detected. Amount={}, threshold={}", amount, properties.largeTransferThreshold());
