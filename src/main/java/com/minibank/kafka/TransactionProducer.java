@@ -27,8 +27,8 @@ public class TransactionProducer implements AutoCloseable {
         this.mapper = mapper;
         producer = new KafkaProducer<>(Map.of(
                 "bootstrap.servers", config.getBootstrapServers(),
-                "acks", "0",
-                "enable.idempotence", false,
+                "acks", "all",
+                "enable.idempotence", true,
                 "max.block.ms", 10000
         ), new StringSerializer(), new StringSerializer());
     }
@@ -47,7 +47,10 @@ public class TransactionProducer implements AutoCloseable {
     }
 
     public Future<RecordMetadata> sendRaw(String topic, String key, String value) {
-        return producer.send(new ProducerRecord<>(topic, key, value));
+        return producer.send(new ProducerRecord<>(topic, key, value), (metadata, error) -> {
+            if (error != null) log.error("Ошибка Kafka topic={} key={}", topic, key, error);
+            else log.info("Запись {} key={} partition={} offset={}", topic, key, metadata.partition(), metadata.offset());
+        });
     }
 
     @Override

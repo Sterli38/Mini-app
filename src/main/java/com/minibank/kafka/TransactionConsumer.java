@@ -21,6 +21,7 @@ import org.springframework.stereotype.Component;
 @Order(2)
 public class TransactionConsumer implements ApplicationRunner, AutoCloseable {
     private static final Logger log = LoggerFactory.getLogger(TransactionConsumer.class);
+    private final Set<UUID> processed = new HashSet<>();
     private final KafkaProperties config;
     private final ObjectMapper mapper;
     private final TransactionProducer producer;
@@ -36,10 +37,19 @@ public class TransactionConsumer implements ApplicationRunner, AutoCloseable {
     @Override
     public void run(ApplicationArguments args) {
         worker = Thread.ofPlatform().name("minibank-notifications").start(() -> {
-            try {
-                consume();
-            } catch (Exception ex) {
-                throw new IllegalStateException(ex);
+            while (running) {
+                try {
+                    consume();
+                } catch (Exception ex) {
+                    if (!running) return;
+                    log.error("Ошибка Kafka. Повтор с сохранённого offset", ex);
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        return;
+                    }
+                }
             }
         });
     }
@@ -64,7 +74,20 @@ public class TransactionConsumer implements ApplicationRunner, AutoCloseable {
     }
 
     private void handle(ConsumerRecord<String, String> message) throws Exception {
-        TransactionEvent event = mapper.readValue(message.value(), TransactionEvent.class);
+        TransactionEvent event;
+        try {
+            event = mapper.readValue(message.value(), TransactionEvent.class);
+            if (event == null) throw new IllegalArgumentException("Empty event");
+        } catch (JsonProcessingException | IllegalArgumentException ex) {
+            producer.sendRaw(config.getDlqTopic(), message.key(), message.value()).get();
+            log.warn("Запись отправлена в DLQ partition={} offset={}", message.partition(), message.offset());
+            return;
+        }
+
+        if (!processed.add(event.eventId)) {
+            log.info("Дубликат пропущен eventId={}", event.eventId);
+            return;
+        }
         log.info("уведомление отправлено eventId={} amount={}", event.eventId, event.amount);
     }
 
