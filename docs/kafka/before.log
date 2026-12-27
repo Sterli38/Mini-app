@@ -1,0 +1,4 @@
+21:08:01.831 [minibank-notifications] INFO com.minibank.kafka.TransactionConsumer -- уведомление отправлено eventId=a5ed9d96-2aea-4b60-9041-7d591ba830d8 amount=10
+21:08:01.855 [minibank-notifications] INFO com.minibank.kafka.TransactionConsumer -- уведомление отправлено eventId=a5ed9d96-2aea-4b60-9041-7d591ba830d8 amount=10
+Exception in thread "minibank-notifications" java.lang.IllegalStateException: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'broken': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+Caused by: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'broken': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')

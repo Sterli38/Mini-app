@@ -1,0 +1,5 @@
+2026-12-27T21:08:23.462+03:00  INFO 1252 --- [minibank] [ad | producer-1] com.minibank.kafka.TransactionProducer   : Запись transaction-events key=a2a9e76f-6428-4270-8434-ef08e82cce80 partition=1 offset=0
+2026-12-27T21:08:25.672+03:00  INFO 1252 --- [minibank] [k-notifications] com.minibank.kafka.TransactionConsumer   : уведомление отправлено eventId=a2a9e76f-6428-4270-8434-ef08e82cce80 amount=300
+[         4 tests started         ]
+[         4 tests successful      ]
+[         0 tests failed          ]

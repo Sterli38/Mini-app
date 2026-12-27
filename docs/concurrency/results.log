@@ -1,0 +1,24 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Deadlock before: JVM detected cycle [A->B, B->A]
+Deadlock after: 2000 transfers completed, A=2000 B=2000
+Flag before: running=false, worker=timeout (1500 ms)
+Flag after: running=false, worker=stopped
+Race before: threads=64 expected=1064 actual=1001
+Race after: round=1 threads=64 expected=1064 actual=1064
+Race after: round=2 threads=64 expected=1064 actual=1064
+Race after: round=3 threads=64 expected=1064 actual=1064
+Race after: round=4 threads=64 expected=1064 actual=1064
+Race after: round=5 threads=64 expected=1064 actual=1064
+Race after: round=6 threads=64 expected=1064 actual=1064
+Race after: round=7 threads=64 expected=1064 actual=1064
+Race after: round=8 threads=64 expected=1064 actual=1064
+Race after: round=9 threads=64 expected=1064 actual=1064
+Race after: round=10 threads=64 expected=1064 actual=1064
+[        15 tests found           ]
+[         0 tests skipped         ]
+[        15 tests started         ]
+[         0 tests aborted         ]
+[        15 tests successful      ]
+[         0 tests failed          ]
