@@ -1,0 +1,14 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Round 1: produced=10000 processed=10000 unique=10000 missing=0 duplicates=0 unexpected=0
+Round 2: produced=10000 processed=10000 unique=10000 missing=0 duplicates=0 unexpected=0
+Round 3: produced=10000 processed=10000 unique=10000 missing=0 duplicates=0 unexpected=0
+Round 4: produced=10000 processed=10000 unique=10000 missing=0 duplicates=0 unexpected=0
+Round 5: produced=10000 processed=10000 unique=10000 missing=0 duplicates=0 unexpected=0
+[        16 tests found           ]
+[         0 tests skipped         ]
+[        16 tests started         ]
+[         0 tests aborted         ]
+[        16 tests successful      ]
+[         0 tests failed          ]
