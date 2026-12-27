@@ -1,0 +1,10 @@
+2026-12-27 21:07:02,358 INFO Запись transaction-events key=d8c4293c-8048-43fa-8566-0532ee54e6c9 partition=0 offset=0
+2026-12-27 21:07:02,365 INFO Запись transaction-events key=d8c4293c-8048-43fa-8566-0532ee54e6c9 partition=0 offset=1
+2026-12-27 21:07:02,370 INFO Запись transaction-events key=d8c4293c-8048-43fa-8566-0532ee54e6c9 partition=0 offset=2
+2026-12-27 21:07:02,376 INFO Запись transaction-events key=d8c4293c-8048-43fa-8566-0532ee54e6c9 partition=0 offset=3
+2026-12-27 21:07:05,744 INFO уведомление отправлено eventId=d8c4293c-8048-43fa-8566-0532ee54e6c9 amount=10
+2026-12-27 21:07:05,827 INFO Дубликат пропущен eventId=d8c4293c-8048-43fa-8566-0532ee54e6c9
+2026-12-27 21:07:05,867 INFO Запись transaction-events-dlq key=d8c4293c-8048-43fa-8566-0532ee54e6c9 partition=0 offset=0
+2026-12-27 21:07:05,868 WARN Запись отправлена в DLQ partition=0 offset=2
+DLQ проверена чтением: broken-4cab7196-6a90-426c-89d8-a72fb440deff
+2026-12-27 21:07:05,876 INFO уведомление отправлено eventId=d909004b-2d1c-4ef4-bdab-568aee2c5af8 amount=1
